@@ -1,6 +1,6 @@
 outs:
-- md5: ae307357908e9c738329288cb3db31bc.dir
-  size: 3210222
-  nfiles: 15
+- md5: 518d32cbaad65cd400c18768889ebe3b.dir
+  size: 3767117
+  nfiles: 21
   hash: md5
   path: cheese_dataset
