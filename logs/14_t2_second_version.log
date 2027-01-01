@@ -1,0 +1,105 @@
+[2027-01-01 20:27:28] Upload images (the other 6)
+[2027-01-01 20:27:29] upload 6 pictures for v21 to gs://harvard-mlops-cheese-versioning/images/
+Copying file://Image_23.jpg to gs://harvard-mlops-cheese-versioning/images/Image_23.jpg
+Copying file://Image_49.jpg to gs://harvard-mlops-cheese-versioning/images/Image_49.jpg
+Copying file://Image_50.jpg to gs://harvard-mlops-cheese-versioning/images/Image_50.jpg
+Copying file://Image_51.jpg to gs://harvard-mlops-cheese-versioning/images/Image_51.jpg
+Copying file://Image_52.jpg to gs://harvard-mlops-cheese-versioning/images/Image_52.jpg
+Copying file://Image_53.jpg to gs://harvard-mlops-cheese-versioning/images/Image_53.jpg
+.....................................................................................
+Average throughput: 509.1kiB/s
+[2027-01-01 20:27:54] pictures now in gs://harvard-mlops-cheese-versioning/images/: 21
+TOTAL: 39 objects, 6978409 bytes (6.66MiB)
+[2027-01-01 20:28:09] container: dvc add / dvc push
+Building image
+Running container
+Container is running!!!
+Architecture: x86_64
+Python version: Python 3.11.18
+UV version: uv 0.14.0 (x86_64-unknown-linux-gnu)
+harvard-mlops-cheese-versioning
+Activated service account credentials for: [data-service-account@harvard-mlops.iam.gserviceaccount.com]
+{"timestamp":{"seconds":1798815498,"nanos":558726923},"severity":"INFO","message":"Start gcsfuse/4.2.2 (Go version go1.27.5) for app \"\" using mount point: /mnt/gcs_data\n","mount-id":"harvard-mlops-cheese-versioning-d1dd6db1"}
+Added environment GOOGLE_APPLICATION_CREDENTIALS: /secrets/data-service-account.json
+{"timestamp":{"seconds":1798815500,"nanos":209998957},"severity":"INFO","message":"File system has been successfully mounted.","mount-id":"harvard-mlops-cheese-versioning-d1dd6db1"}
+GCS bucket mounted at /mnt/gcs_data
+Activating virtual environment...
+--- pictures now in cheese_dataset (the mounted images/ folder): 21
+--- dvc status before adding:
+cheese_dataset.dvc:
+	changed outs:
+		modified:           cheese_dataset
+=== Add the changed dataset to DVC: dvc add cheese_dataset ===
+To track the changes with git, run:
+	git add cheese_dataset.dvc
+To enable auto staging, run:
+	dvc config core.autostage true
+--- cheese_dataset.dvc:
+outs:
+- md5: 518d32cbaad65cd400c18768889ebe3b.dir
+  size: 3767117
+  nfiles: 21
+  hash: md5
+  path: cheese_dataset
+--- dvc diff dataset_v20 (what changed since the first version):
+Added:
+    cheese_dataset/Image_23.jpg
+    cheese_dataset/Image_49.jpg
+    cheese_dataset/Image_50.jpg
+    cheese_dataset/Image_51.jpg
+    cheese_dataset/Image_52.jpg
+    cheese_dataset/Image_53.jpg
+Modified:
+    cheese_dataset/
+files summary: 6 added
+guard passed: the only remote is gs://harvard-mlops-cheese-versioning/dvc_store
+=== Push the updated dataset to GCS: dvc push ===
+7 files pushed
+--- dvc status -c (local cache vs remote):
+Cache and remote 'cheese_dataset' are in sync.
+--- git status inside the container:
+ M cheese_dataset.dvc
+[2027-01-01 20:29:13] container exited
+[2027-01-01 20:29:21] git add / commit / tag (outside the container)
+ M cheese_dataset.dvc
+--- staged:
+ cheese_dataset.dvc | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+scan passed: no key material or email address in the staged changes
+diff --git a/cheese_dataset.dvc b/cheese_dataset.dvc
+index e2fa552..0ef17d2 100644
+--- a/cheese_dataset.dvc
++++ b/cheese_dataset.dvc
+@@ -1,6 +1,6 @@
+ outs:
+-- md5: ae307357908e9c738329288cb3db31bc.dir
+-  size: 3210222
+-  nfiles: 15
++- md5: 518d32cbaad65cd400c18768889ebe3b.dir
++  size: 3767117
++  nfiles: 21
+   hash: md5
+   path: cheese_dataset
+--- commit:
+e867446 Add images to cheese dataset
+  author: <you> (email hidden)
+  committer: <you>
+  body lines: none (no co-author line)
+--- tag:
+dataset_v21     Updated cheese dataset with additional images
+  tagger/commit: e867446
+## main...origin/main [ahead 1]
+[2027-01-01 20:29:24] pre-push checks + push
+repo VinayakMokashi/data-versioning: visibility=PRIVATE fork=false
+other collaborators=0 pending invites=0 other watchers=0 webhooks=0
+CI workflows: none (.github not in the repo)
+commits to push: 1; @mentions: none
+--- git push --atomic origin main dataset_v21
+To https://github.com/VinayakMokashi/data-versioning.git
+   4a4b9b0..e867446  main -> main
+ * [new tag]         dataset_v21 -> dataset_v21
+--- on GitHub now:
+e867446dace7ac879b3ed849f196b8e2eccbe784	refs/heads/main
+9652cc7e9a700efa52cdffacc43744dbc7d38670	refs/tags/dataset_v21
+e867446dace7ac879b3ed849f196b8e2eccbe784	refs/tags/dataset_v21^{}
+## main...origin/main

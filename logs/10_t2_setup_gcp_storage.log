@@ -1,0 +1,23 @@
+[2027-01-01 19:28:45] gcloud project: harvard-mlops
+[2027-01-01 19:28:53] 1. secrets folder next to data-versioning
+data-versioning
+secrets
+key file present: secrets/data-service-account.json (2373 bytes)
+[2027-01-01 19:28:53] 2. service account and key (reused from data-labeling)
+service account: data-service-account@harvard-mlops.iam.gserviceaccount.com | disabled: False
+key file's key ID starts with: c2a5233e
+user-managed keys on the account (ID prefix, created, disabled):
+  c2a5233e... 2027-01-01T00:26:16Z False  <- matches the key file
+project roles held by the account:
+  roles/storage.admin
+[2027-01-01 19:29:14] 3. create bucket gs://harvard-mlops-cheese-versioning (console defaults: multi-region US, Standard, uniform access, public access prevention)
+Creating gs://harvard-mlops-cheese-versioning/...
+[2027-01-01 19:29:34] create folder dvc_store/
+[2027-01-01 19:29:35] create folder images/
+[2027-01-01 19:29:35] 4. verify
+harvard-mlops-cheese-versioning	US	STANDARD	True	enforced
+         0  2027-01-01T13:59:34Z  gs://harvard-mlops-cheese-versioning/dvc_store/
+         0  2027-01-01T13:59:35Z  gs://harvard-mlops-cheese-versioning/images/
+TOTAL: 2 objects, 0 bytes (0B)
+signed in as: data-service-account@harvard-mlops.iam.gserviceaccount.com
+objects seen with the key: ['dvc_store/', 'images/']

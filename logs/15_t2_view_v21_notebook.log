@@ -1,0 +1,18 @@
+[2027-01-01 20:29:47] run the full local notebook (dataset_v20 and dataset_v21)
+wrote <Lec 11>\runs\notebook\L05_data1_local.ipynb (22 cells, changed: [7, 9, 11, 13, 15, 19])
+wrote <Lec 11>\runs\notebook\L05_data1_local_v20.ipynb (18 cells)
+[NbConvertApp] Converting notebook L05_data1_local.ipynb to notebook
+[NbConvertApp] Writing 12930 bytes to executed_dataset_v21.ipynb
+nbconvert exit: 0
+--- cell 7 (exec 1): kernel python: <Lec 11>\runs\.venv-lec11\Scripts\python.exe | 3.63.0
+--- cell 11 (exec 3): service-account key file found: True
+--- cell 13 (exec 4): .dvcignore | .gitignore | Dockerfile | README.md | docker-entrypoint.sh | docker-shell.sh | pyproject.toml | uv.lock | ... + 21 pictures under cheese_dataset
+--- cell 15 (exec 5): (no output)
+--- cell 16 (exec 6): Number of items: 15
+--- cell 19 (exec 7): (no output)
+--- cell 20 (exec 8): Number of items: 21
+--- cell 21 (exec None): (no output)
+dataset_v21 pictures downloaded, identical to the originals: 21, different: 0
+system Python packages: unchanged (247)
+executed notebook: emails/tokens: 0
+temp dvc clones now: 1

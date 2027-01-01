@@ -1,0 +1,40 @@
+[2027-01-01 01:18:31] removing the earlier plain clone (default branch main, commit 2515e5e, git status clean)
+[2027-01-01 01:18:31] git clone -b main https://github.com/dlops-io/data-versioning.git
+Cloning into 'data-versioning'...
+course commit: 2515e5e (2026-10-13)
+[2027-01-01 01:18:34] rm -rf .git; git init
+Initialized empty Git repository in <Lec 11>/data-versioning/.git/
+[2027-01-01 01:18:34] creating the private GitHub repository (no README, license or .gitignore)
+https://github.com/VinayakMokashi/data-versioning
+[2027-01-01 01:18:39] git branch -M main; git remote add origin; git add .; git commit; git push -u origin main
+[main (root-commit) 34dcc81] Initial commit
+ 11 files changed, 3124 insertions(+)
+ create mode 100644 .dvc/.gitignore
+ create mode 100644 .dvc/config
+ create mode 100644 .dvcignore
+ create mode 100644 .gitignore
+ create mode 100644 Dockerfile
+ create mode 100644 README.md
+ create mode 100644 cheese_dataset.dvc
+ create mode 100644 docker-entrypoint.sh
+ create mode 100644 docker-shell.sh
+ create mode 100644 pyproject.toml
+ create mode 100644 uv.lock
+branch 'main' set up to track 'origin/main'.
+To https://github.com/VinayakMokashi/data-versioning.git
+ * [new branch]      main -> main
+[2027-01-01 01:18:44] done
+34dcc81 Initial commit
+## main...origin/main
+--- verify 2027-01-01 01:18:58
+visibility=PRIVATE fork=false default=main
+course tree: 3d401c50f7bb1d320552ca190d959ba1affa0885
+my tree:     c782d27b5c29cf596d0045f4fecc3e1c1345fd21
+remote main: 34dcc81
+author: <you>
+message:
+Initial commit
+
+origin	https://github.com/VinayakMokashi/data-versioning.git (fetch)
+origin	https://github.com/VinayakMokashi/data-versioning.git (push)
+collaborators: 1

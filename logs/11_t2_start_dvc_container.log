@@ -1,0 +1,91 @@
+[published copy: 1526 lines of docker build progress / gcsfuse config left out; local paths masked]
+[2027-01-01 19:34:48] upload 15 pictures for v20 to gs://harvard-mlops-cheese-versioning/images/
+Copying file://Image_1.jpg to gs://harvard-mlops-cheese-versioning/images/Image_1.jpg
+Copying file://Image_2.jpg to gs://harvard-mlops-cheese-versioning/images/Image_2.jpg
+  
+Copying file://Image_3.jpg to gs://harvard-mlops-cheese-versioning/images/Image_3.jpg
+Copying file://Image_3.png to gs://harvard-mlops-cheese-versioning/images/Image_3.png
+Copying file://Image_4.jpg to gs://harvard-mlops-cheese-versioning/images/Image_4.jpg
+Copying file://Image_5.jpg to gs://harvard-mlops-cheese-versioning/images/Image_5.jpg
+Copying file://Image_6.jpg to gs://harvard-mlops-cheese-versioning/images/Image_6.jpg
+Copying file://Image_7.jpg to gs://harvard-mlops-cheese-versioning/images/Image_7.jpg
+Copying file://Image_8.jpg to gs://harvard-mlops-cheese-versioning/images/Image_8.jpg
+Copying file://Image_9.jpg to gs://harvard-mlops-cheese-versioning/images/Image_9.jpg
+Copying file://Image_10.jpg to gs://harvard-mlops-cheese-versioning/images/Image_10.jpg
+Copying file://Image_19.jpg to gs://harvard-mlops-cheese-versioning/images/Image_19.jpg
+Copying file://Image_20.jpg to gs://harvard-mlops-cheese-versioning/images/Image_20.jpg
+Copying file://Image_21.jpg to gs://harvard-mlops-cheese-versioning/images/Image_21.jpg
+Copying file://Image_22.jpg to gs://harvard-mlops-cheese-versioning/images/Image_22.jpg
+.........................................................................................
+
+Average throughput: 846.3kiB/s
+[2027-01-01 19:35:13] pictures now in gs://harvard-mlops-cheese-versioning/images/: 15
+TOTAL: 17 objects, 3210222 bytes (3.06MiB)
+[2027-01-01 19:35:36] sh docker-shell.sh (build + run, checks piped in)
+Building image
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0Warning: apt-key is deprecated. Manage keyring files in trusted.gpg.d instead (see apt-key(8)).
+100  1022  100  1022    0     0   8039      0 --:--:-- --:--:-- --:--:--  8111
+
+
+
+
+
+
+Running container
+Container is running!!!
+Architecture: x86_64
+Python version: Python 3.11.18
+UV version: uv 0.14.0 (x86_64-unknown-linux-gnu)
+harvard-mlops-cheese-versioning
+Activated service account credentials for: [data-service-account@harvard-mlops.iam.gserviceaccount.com]
+{"timestamp":{"seconds":1798812624,"nanos":847376789},"severity":"INFO","message":"Start gcsfuse/4.2.2 (Go version go1.27.5) for app \"\" using mount point: /mnt/gcs_data\n","mount-id":"harvard-mlops-cheese-versioning-e09ff94b"}
+Added environment GOOGLE_APPLICATION_CREDENTIALS: /secrets/data-service-account.json
+{"timestamp":{"seconds":1798812626,"nanos":457234862},"severity":"INFO","message":"File system has been successfully mounted.","mount-id":"harvard-mlops-cheese-versioning-e09ff94b"}
+GCS bucket mounted at /mnt/gcs_data
+Activating virtual environment...
+=== checks inside the container ===
+working folder: /app
+--- mounts (gcsfuse on /mnt/gcs_data, bind mount on /app/cheese_dataset):
+harvard-mlops-cheese-versioning on /mnt/gcs_data type fuse.gcsfuse (rw,nosuid,nodev,relatime,user_id=0,group_id=0,default_permissions)
+harvard-mlops-cheese-versioning on /app/cheese_dataset type fuse.gcsfuse (rw,nosuid,nodev,relatime,user_id=0,group_id=0,default_permissions)
+--- bucket folders seen through gcsfuse:
+dvc_store
+images
+--- pictures in /app/cheese_dataset: 15
+Image_1.jpg Image_2.jpg Image_3.jpg Image_3.png Image_4.jpg Image_5.jpg Image_6.jpg Image_7.jpg Image_8.jpg Image_9.jpg Image_10.jpg Image_19.jpg Image_20.jpg Image_21.jpg Image_22.jpg 
+--- tools:
+3.63.0
+git version 2.39.5
+--- git identity from the mounted ~/.gitconfig (values not shown):
+  user.name: set
+  user.email: set
+--- repo as seen inside (still the course's DVC setup, changed in Step 4):
+[core]
+    remote = cheese_dataset
+['remote "cheese_dataset"']
+    url = gs://cheese-app-data-versioning/dvc_store
+ M docker-shell.sh
+=== end of checks ===
+[2027-01-01 19:40:30] container exited with 0

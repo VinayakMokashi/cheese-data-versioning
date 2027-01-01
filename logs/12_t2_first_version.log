@@ -1,0 +1,214 @@
+[published copy: 2 lines of docker build progress / gcsfuse config left out; local paths masked]
+[2027-01-01 19:51:06] bucket before: 17 objects
+[2027-01-01 19:51:15] container: dvc init / remote add / add / push
+Building image
+
+
+
+
+
+
+
+
+
+
+
+
+Running container
+Container is running!!!
+Architecture: x86_64
+Python version: Python 3.11.18
+UV version: uv 0.14.0 (x86_64-unknown-linux-gnu)
+harvard-mlops-cheese-versioning
+Activated service account credentials for: [data-service-account@harvard-mlops.iam.gserviceaccount.com]
+{"timestamp":{"seconds":1798813286,"nanos":355761325},"severity":"INFO","message":"Start gcsfuse/4.2.2 (Go version go1.27.5) for app \"\" using mount point: /mnt/gcs_data\n","mount-id":"harvard-mlops-cheese-versioning-f7b0d467"}
+Added environment GOOGLE_APPLICATION_CREDENTIALS: /secrets/data-service-account.json
+{"timestamp":{"seconds":1798813287,"nanos":966431730},"severity":"INFO","message":"File system has been successfully mounted.","mount-id":"harvard-mlops-cheese-versioning-f7b0d467"}
+GCS bucket mounted at /mnt/gcs_data
+Activating virtual environment...
+=== Initialize DVC: dvc init (as in the README) ===
+ERROR: failed to initiate DVC - '.dvc' exists. Use `-f` to force.
+(refused, as expected: the repo already has the course's DVC setup)
+=== dvc init -f (start DVC over; drops the course's remote) ===
+Initialized DVC repository.
+
+You can now commit the changes to git.
+
+What's next?
+------------
+- Check out the documentation: <https://dvc.org/doc>
+- Get help and share ideas: <https://dvc.org/chat>
+- Star us on GitHub: <https://github.com/iterative/dvc>
+=== Add the GCS remote registry ===
+Setting 'cheese_dataset' as a default remote.
+[core]
+    remote = cheese_dataset
+['remote "cheese_dataset"']
+    url = gs://harvard-mlops-cheese-versioning/dvc_store
+cheese_dataset  gs://harvard-mlops-cheese-versioning/dvc_store  (default)
+guard passed: the only remote is gs://harvard-mlops-cheese-versioning/dvc_store
+=== Add the dataset to DVC: dvc add cheese_dataset ===
+
+To track the changes with git, run:
+
+	git add cheese_dataset.dvc
+
+To enable auto staging, run:
+
+	dvc config core.autostage true
+--- cheese_dataset.dvc:
+outs:
+- md5: ae307357908e9c738329288cb3db31bc.dir
+  size: 3210222
+  nfiles: 15
+  hash: md5
+  path: cheese_dataset
+=== Push the dataset to GCS: dvc push ===
+16 files pushed
+--- dvc status -c (local cache vs remote):
+Cache and remote 'cheese_dataset' are in sync.
+--- pictures still in cheese_dataset: 15
+--- git status inside the container:
+MM .dvc/config
+M  .dvcignore
+ M cheese_dataset.dvc
+ M docker-shell.sh
+[2027-01-01 19:52:13] container exited
+=== bucket after dvc push
+  dvc_store//: 1 objects, newest 2027-01-01T13:59:34Z
+  dvc_store/files/md5: 16 objects, newest 2027-01-01T14:22:10Z
+  images: 16 objects, newest 2027-01-01T14:05:11Z
+  objects,: 1 objects, newest 33
+=== git status (outside the container, as in the README)
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   .dvc/config
+	modified:   .dvcignore
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   .dvc/config
+	modified:   cheese_dataset.dvc
+	modified:   docker-shell.sh
+
+=== diff of DVC files
+diff --git a/.dvc/config b/.dvc/config
+index 0621f90..67bcdf3 100644
+--- a/.dvc/config
++++ b/.dvc/config
+@@ -1,4 +1,4 @@
+ [core]
+     remote = cheese_dataset
+ ['remote "cheese_dataset"']
+-    url = gs://cheese-app-data-versioning/dvc_store
++    url = gs://harvard-mlops-cheese-versioning/dvc_store
+diff --git a/.dvcignore b/.dvcignore
+old mode 100644
+new mode 100755
+diff --git a/cheese_dataset.dvc b/cheese_dataset.dvc
+index ab41f78..e2fa552 100644
+--- a/cheese_dataset.dvc
++++ b/cheese_dataset.dvc
+@@ -1,6 +1,6 @@
+ outs:
+-- md5: 3280f8f9629451704dca3f792534e1f5.dir
+-  size: 785481
+-  nfiles: 5
++- md5: ae307357908e9c738329288cb3db31bc.dir
++  size: 3210222
++  nfiles: 15
+   hash: md5
+   path: cheese_dataset
+[2027-01-01 19:53:09] git add / commit / tag (outside the container)
+MM .dvc/config
+M  .dvcignore
+ M cheese_dataset.dvc
+ M docker-shell.sh
+--- staged:
+ .dvc/config        |  2 +-
+ cheese_dataset.dvc |  6 +++---
+ docker-shell.sh    | 11 ++++++++---
+ 3 files changed, 12 insertions(+), 7 deletions(-)
+scan passed: no key material or email address in the staged changes
+diff --git a/.dvc/config b/.dvc/config
+index 0621f90..67bcdf3 100644
+--- a/.dvc/config
++++ b/.dvc/config
+@@ -1,4 +1,4 @@
+ [core]
+     remote = cheese_dataset
+ ['remote "cheese_dataset"']
+-    url = gs://cheese-app-data-versioning/dvc_store
++    url = gs://harvard-mlops-cheese-versioning/dvc_store
+diff --git a/cheese_dataset.dvc b/cheese_dataset.dvc
+index ab41f78..e2fa552 100644
+--- a/cheese_dataset.dvc
++++ b/cheese_dataset.dvc
+@@ -1,6 +1,6 @@
+ outs:
+-- md5: 3280f8f9629451704dca3f792534e1f5.dir
+-  size: 785481
+-  nfiles: 5
++- md5: ae307357908e9c738329288cb3db31bc.dir
++  size: 3210222
++  nfiles: 15
+   hash: md5
+   path: cheese_dataset
+diff --git a/docker-shell.sh b/docker-shell.sh
+index 974bc0d..32285b1 100644
+--- a/docker-shell.sh
++++ b/docker-shell.sh
+@@ -2,10 +2,13 @@
+ 
+ set -e
+ 
++# CHANGED: Windows Git Bash: stop it rewriting /app, /secrets, /etc/gitconfig and /dev/fuse (no effect elsewhere)
++export MSYS_NO_PATHCONV=1
++
+ export BASE_DIR=$(pwd)
+ export SECRETS_DIR=$(pwd)/../secrets/
+-export GCS_BUCKET_NAME="cheese-app-data-versioning"
+-export GCP_PROJECT="ac215-project"
++export GCS_BUCKET_NAME="harvard-mlops-cheese-versioning"   # CHANGED: my own bucket (was cheese-app-data-versioning)
++export GCP_PROJECT="harvard-mlops"                          # CHANGED: my own project (was ac215-project)
+ export GCP_ZONE="us-central1-a"
+ export GOOGLE_APPLICATION_CREDENTIALS="/secrets/data-service-account.json"
+ 
+@@ -14,7 +17,9 @@ echo "Building image"
+ docker build -t data-version-cli -f Dockerfile .
+ 
+ echo "Running container"
+-docker run --rm --name data-version-cli -ti \
++# CHANGED: -ti only when there is a terminal; piped commands (no terminal) run with -i
++if [ -t 0 ]; then TI="-ti"; else TI="-i"; fi
++docker run --rm --name data-version-cli $TI \
+ --privileged \
+ --cap-add SYS_ADMIN \
+ --device /dev/fuse \
+--- commit:
+4a4b9b0 Track initial cheese dataset with DVC
+  author: <you> (email hidden)
+  committer: <you>
+  body lines: none (no co-author line)
+--- tag:
+dataset_v20     First version of cheese dataset
+  tagger/commit: 4a4b9b0
+## main...origin/main [ahead 1]
+[2027-01-01 19:53:36] pre-push checks + push
+repo VinayakMokashi/data-versioning: visibility=PRIVATE fork=false
+other collaborators=0 pending invites=0 other watchers=0 webhooks=0
+CI workflows: none (.github not in the repo)
+commits to push: 1; @mentions: none
+--- git push --atomic origin main dataset_v20
+To https://github.com/VinayakMokashi/data-versioning.git
+   34dcc81..4a4b9b0  main -> main
+ * [new tag]         dataset_v20 -> dataset_v20
+--- on GitHub now:
+4a4b9b0e2cc52a253a054a24975421a1f4545b22	refs/heads/main
+47df51b640bb9606b1a64a03a918b6289cd56267	refs/tags/dataset_v20
+4a4b9b0e2cc52a253a054a24975421a1f4545b22	refs/tags/dataset_v20^{}
+## main...origin/main

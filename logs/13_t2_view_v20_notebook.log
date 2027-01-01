@@ -1,0 +1,109 @@
+[2027-01-01 19:54:35] venv for the notebook
+Using CPython 3.12.3 interpreter at: <home>\AppData\Local\Programs\Python\Python312\python.exe
+Creating virtual environment with seed packages at: .venv-lec11
+ + pip==26.3.1
+Activate with: .venv-lec11\Scripts\activate
+ + voluptuous==0.16.0
+ + wcwidth==0.9.7
+ + yarl==1.25.1
+ + zc-lockfile==4.1
+Installed kernelspec lec11-dvc in <Lec 11>\runs\.venv-lec11\share\jupyter\kernels\lec11-dvc
+<Lec 11>\runs\.venv-lec11\Scripts\python.exe
+dvc 3.63.0 | cv2 5.1.0 | pandas 3.1.2
+ERROR: failed to list 'https://github.com/VinayakMokashi/data-versioning.git' - SCM error: Failed to clone repo 'https://github.com/VinayakMokashi/data-versioning.git' to '<temp>\tmp5bfvyip9dvc-clone': No valid credentials provided
+[2027-01-01 19:56:44] retry with GIT_CONFIG_SYSTEM (Git for Windows' own system config, where credential.helper=manager is set)
+ERROR: unexpected error - cannot import name '_DIR_MARK' from 'pathspec.patterns.gitwildmatch' (<Lec 11>\runs\.venv-lec11\Lib\site-packages\pathspec\patterns\gitwildmatch.py)
+
+Having any troubles? Hit us up at https://dvc.org/support, we are always happy to help!
+exit: 255
+[2027-01-01 19:57:15] pathspec 1.1.1 -> 0.12.1 (the version in data-versioning/uv.lock; dvc 3.63.0 needs it)
+ - pathspec==1.1.1
+ + pathspec==0.12.1
+Could not determine the layout of bucket harvard-mlops-cheese-versioning: 401 Anonymous caller does not have storage.objects.list access to the Google Cloud Storage bucket. Permission 'storage.objects.list' denied on resource '//storage.googleapis.com/projects/_/buckets/harvard-mlops-cheese-versioning' (or it may not exist).. Using standard bucket behavior; checking again in 5 minutes or after invalidate_storage_layout_cache().
+_request non-retriable exception: Anonymous caller does not have storage.objects.get access to the Google Cloud Storage object. Permission 'storage.objects.get' denied on resource '//storage.googleapis.com/projects/_/buckets/harvard-mlops-cheese-versioning/objects/dvc_store/files/md5/ae/307357908e9c738329288cb3db31bc.dir' (or it may not exist)., 401
+Traceback (most recent call last):
+  File "<Lec 11>\runs\.venv-lec11\Lib\site-packages\gcsfs\retry.py", line 170, in retry_request
+    return await func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<Lec 11>\runs\.venv-lec11\Lib\site-packages\gcsfs\core.py", line 764, in _request
+    validate_response(status, contents, path, args)
+  File "<Lec 11>\runs\.venv-lec11\Lib\site-packages\gcsfs\retry.py", line 157, in validate_response
+    raise HttpError({"code": status, **error})
+gcsfs.retry.HttpError: Anonymous caller does not have storage.objects.get access to the Google Cloud Storage object. Permission 'storage.objects.get' denied on resource '//storage.googleapis.com/projects/_/buckets/harvard-mlops-cheese-versioning/objects/dvc_store/files/md5/ae/307357908e9c738329288cb3db31bc.dir' (or it may not exist)., 401
+ERROR: unexpected error - failed to load directory ('cheese_dataset',): Anonymous caller does not have storage.objects.get access to the Google Cloud Storage object. Permission 'storage.objects.get' denied on resource '//storage.googleapis.com/projects/_/buckets/harvard-mlops-cheese-versioning/objects/dvc_store/files/md5/ae/307357908e9c738329288cb3db31bc.dir' (or it may not exist)., 401
+
+Having any troubles? Hit us up at https://dvc.org/support, we are always happy to help!
+exit: 255
+[2027-01-01 19:58:03] with the service-account key (what the notebook's Authenticate cell will set)
+.dvcignore
+.gitignore
+Dockerfile
+README.md
+cheese_dataset.dvc
+cheese_dataset\Image_1.jpg
+cheese_dataset\Image_10.jpg
+cheese_dataset\Image_19.jpg
+cheese_dataset\Image_2.jpg
+cheese_dataset\Image_20.jpg
+cheese_dataset\Image_21.jpg
+cheese_dataset\Image_22.jpg
+cheese_dataset\Image_3.jpg
+cheese_dataset\Image_3.png
+cheese_dataset\Image_4.jpg
+cheese_dataset\Image_5.jpg
+cheese_dataset\Image_6.jpg
+cheese_dataset\Image_7.jpg
+cheese_dataset\Image_8.jpg
+cheese_dataset\Image_9.jpg
+docker-entrypoint.sh
+docker-shell.sh
+pyproject.toml
+uv.lock
+exit: 0
+[2027-01-01 19:58:57] build the local notebook copy + run the dataset_v20 part
+wrote <Lec 11>\runs\notebook\L05_data1_local.ipynb (22 cells, changed: [7, 9, 11, 13, 15, 19])
+wrote <Lec 11>\runs\notebook\L05_data1_local_v20.ipynb (18 cells)
+[NbConvertApp] Converting notebook L05_data1_local_v20.ipynb to notebook
+<Lec 11>\runs\.venv-lec11\Lib\site-packages\zmq\_future.py:718: RuntimeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.
+  self._get_loop()
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[NbConvertApp] Writing 10949 bytes to executed_dataset_v20.ipynb
+nbconvert exit: 0
+--- cell 7 (exec 1):
+kernel python: <Lec 11>\runs\.venv-lec11\Scripts\python.exe
+3.63.0
+--- cell 9 (exec 2):
+(no output)
+--- cell 11 (exec 3):
+service-account key file found: True
+--- cell 13 (exec 4):
+.dvcignore
+.gitignore
+Dockerfile
+README.md
+cheese_dataset.dvc
+cheese_dataset\Image_1.jpg
+cheese_dataset\Image_10.jpg
+cheese_dataset\Image_19.jpg
+cheese_dataset\Image_2.jpg
+cheese_dataset\Image_20.jpg
+cheese_dataset\Image_21.jpg
+cheese_dataset\Image_22.jpg
+cheese_dataset\Image_3.jpg
+cheese_dataset\Image_3.png
+cheese_dataset\Image_4.jpg
+cheese_dataset\Image_5.jpg
+cheese_dataset\Image_6.jpg
+cheese_dataset\Image_7.jpg
+cheese_dataset\Image_8.jpg
+cheese_dataset\Image_9.jpg
+docker-entrypoint.sh
+docker-shell.sh
+pyproject.toml
+uv.lock
+--- cell 15 (exec 5):
+(no output)
+--- cell 16 (exec 6):
+Number of items: 15
+system Python packages: unchanged (247)
+downloaded pictures identical to the originals: 15, different: 0

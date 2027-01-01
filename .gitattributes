@@ -1,0 +1,2 @@
+# Shell scripts run inside the Linux container: keep LF even in a Windows clone with core.autocrlf=true
+*.sh text eol=lf

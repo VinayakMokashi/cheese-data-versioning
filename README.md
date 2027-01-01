@@ -1,5 +1,7 @@
 # 🧀 Data Versioning with DVC
 
+> Based on the AC215 (Harvard) Lecture 11 data versioning tutorial ([dlops-io/data-versioning](https://github.com/dlops-io/data-versioning)). Added here: [changes so it runs in your own GCP project and from Windows](#changes-in-this-version), [running notes](#running-notes) and [findings](#findings). This repo is the tutorial's own result: its tags `dataset_v20` (15 pictures) and `dataset_v21` (21 pictures) are the two dataset versions. The lecture's first tutorial, data labeling with Label Studio, is in [cheese-data-labeling](https://github.com/VinayakMokashi/cheese-data-labeling).
+
 A hands-on tutorial for versioning the Cheese App image dataset with **DVC**, **Git**, **Docker**, and **Google Cloud Storage (GCS)**.
 
 You’ll use Docker to run DVC in a consistent development environment, store the actual image files in GCS, and use Git tags to identify specific versions of the dataset.
@@ -446,5 +448,104 @@ When you are done, clean up Docker resources:
 
   ```bash
   docker image ls
-  ```# 🧀 Data Versioning with DVC
-```
+  ```
+
+---
+
+# Changes in this version
+
+- `docker-shell.sh` (the README's Step 3 edit, picked up by the first version's `git add .`), marked `# CHANGED`: my bucket
+  and project (`harvard-mlops-cheese-versioning`, `harvard-mlops`) instead of the course's; `MSYS_NO_PATHCONV=1` so
+  Git Bash on Windows doesn't rewrite the container paths; `-ti` only when there is a terminal, so commands can be
+  piped in.
+- `.dvc/config` and `cheese_dataset.dvc` are the tutorial's own output: `dvc init -f` and
+  `dvc remote add -d cheese_dataset gs://harvard-mlops-cheese-versioning/dvc_store` (the course repo's config pointed
+  at the course's bucket, [finding 2](#findings)), then the dataset pointer of each version.
+- History: the README's procedure (clone, new Git repo, "Initial commit"), then the tutorial's two commits with the tags
+  `dataset_v20` and `dataset_v21`. This notes commit comes after them, so the tags still point at the two versions.
+- New `scripts/`, run from the repo folder:
+  - `setup_gcp_storage.sh`: Step 2 with gcloud: checks the service account and key, creates the bucket and its
+    `dvc_store/` and `images/` folders (made the way the console makes them).
+  - `upload_images.sh v20` / `v21`: uploads 15, then 6 more, of the data-labeling tutorial's pictures to `images/`.
+  - `start_dvc_container.sh`: Step 3, `sh docker-shell.sh` with read-only checks piped in.
+  - `first_version_dvc.sh`: the first version's commands inside the container: `dvc init -f`, `dvc remote add`, a
+    guard that stops unless the remote is my bucket, `dvc add`, `dvc push`.
+  - `second_version_dvc.sh`: `dvc add`, `dvc diff dataset_v20`, the same guard, `dvc push`.
+  - `commit_version.sh`: the Git part outside the container: `git reset` + `git add .` ([finding 5](#findings)), a
+    scan of the staged changes for keys and emails, commit, annotated tag.
+- New `notebook/L05_data1_versioning_local.ipynb`: the lecture's Colab notebook run locally, saved with the outputs of
+  a full run. Six cells are marked `# CHANGED`: a venv instead of `pip install`, the service-account key instead of
+  Colab's sign-in, Git Credential Manager instead of a personal access token ([finding 6](#findings)), this repo
+  instead of a TA's, and `shutil.rmtree` instead of `rm -rf`.
+- New `logs/`: the run's logs 01 and 10–15, with local paths masked and Docker build progress left out.
+- New `.gitattributes` (shell scripts keep LF line endings in a Windows clone, [finding 9](#findings)) and a
+  `.gitignore` line for the notebook's downloads.
+- README: removed a stray line at the very end (the title repeated after the last code fence).
+
+To rerun from a clone of this repo with your own project, bucket and repo:
+
+- Change the project and bucket in `docker-shell.sh`, `scripts/setup_gcp_storage.sh` (`P=`, `B=`) and
+  `scripts/upload_images.sh` (`B=`), and the bucket name in the guards of `scripts/first_version_dvc.sh` and
+  `scripts/second_version_dvc.sh`. Change the repo URL in the notebook's cells 13, 15 and 19 to yours.
+- This repo already has the tags `dataset_v20` and `dataset_v21`: start from the course repo as its README says, or use
+  other tag names. The Git step is `bash scripts/commit_version.sh "<commit message>" <tag> "<tag message>"`.
+- The notebook's venv and kernel (Windows paths; `bin/python` elsewhere), next to the repo:
+  `uv venv --seed ../.venv-dvc`, then `uv pip install --python ../.venv-dvc/Scripts/python.exe dvc==3.63.0
+  dvc-gs==3.0.2 pathspec==0.12.1 opencv-python-headless numpy pandas google-cloud-storage ipykernel nbconvert`, then
+  `../.venv-dvc/Scripts/python.exe -m ipykernel install --prefix ../.venv-dvc --name lec11-dvc`. Open the notebook with
+  the `lec11-dvc` kernel; it expects the key in `../secrets/` next to the repo.
+
+# Running notes
+
+Run on 2027-01-01 on Windows 11 with Docker Engine 29.8.1 (Docker Desktop 4.93.0, WSL 2) and Git Bash, in GCP project
+`harvard-mlops`.
+
+- **Prepare Docker and create the repository:** `docker system prune` skipped ([finding 4](#findings)); the repo was
+  made with the README's procedure as a private repo (log 01), and renamed and made public when published.
+- **Set up GCP storage and credentials:** the service account `data-service-account` and its key from the data-labeling
+  tutorial were reused (same name, role and file). New bucket `harvard-mlops-cheese-versioning` with `dvc_store/` and
+  `images/` as zero-byte folder objects (log 10).
+- **Start the DVC container:** 15 of the 21 pictures uploaded to `images/`. The first build took about 5 minutes
+  (image 2.71 GB: Python 3.11.18, dvc 3.63.0, gcsfuse 4.2.2); inside, `cheese_dataset/` listed the 15 pictures
+  (log 11).
+- **First version:** `dvc init` refused ([finding 3](#findings)); `dvc init -f`, then the remote set to my bucket and
+  checked. `dvc add` recorded 15 files, 3,210,222 bytes; `dvc push` uploaded 16 files (the 15 pictures and the
+  folder's listing). Commit `4a4b9b0` and tag `dataset_v20` (log 12).
+- **View `dataset_v20`:** the notebook run locally needed the two fixes in [finding 6](#findings), and the
+  service-account key in place of Colab's sign-in (without it the private bucket refused an anonymous reader). It
+  printed "Number of items: 15", and the downloaded files were byte-identical to the uploaded ones (log 13).
+- **`dataset_v21`:** 6 more pictures; `dvc diff dataset_v20` listed exactly those 6 as added; `dvc push` uploaded
+  7 files. Commit `e867446` and tag `dataset_v21` (log 14).
+- **View `dataset_v21`:** the full notebook fetched both tags: `dataset_v20` gave 15 items and `dataset_v21` gave 21,
+  all byte-identical to the originals (log 15, and the saved notebook).
+- Before each push the repo was checked: private, no other collaborators, watchers, webhooks or CI.
+- The pictures were in this run's private bucket, which is deleted once the run is published; the saved notebook and
+  the logs show the results. To rerun, see the end of [Changes in this version](#changes-in-this-version).
+
+# Findings
+
+1. **The README's clone section has three slips.** It says to clone the `data-versioning-ac215` branch, but the
+   command clones `main`. `cd data-versioning` appears twice in a row, and the second one fails. The HTTPS option
+   runs `git remote set-url origin https://github.com/raima2001/data-versioning.git`: a TA's account, and right after
+   `git init` there is no `origin` to set. `git remote add origin https://github.com/<you>/data-versioning.git` works.
+2. **The course repo points at the course's project and bucket:** `ac215-project` and `cheese-app-data-versioning` in
+   `docker-shell.sh`, and the DVC remote in `.dvc/config`, so a `dvc push` from the course repo as it stands would try
+   the course's bucket. Changed here to mine.
+3. **`dvc init` refuses on the repo as cloned.** It already ships a DVC setup (the course's remote and a 5-file
+   `cheese_dataset.dvc`), so "Initialize DVC" fails with "'.dvc' exists. Use `-f` to force". `dvc init -f` starts
+   over, and then the README's `dvc remote add -d` works as written.
+4. **`docker system prune`** (Step 1 and Docker Cleanup) removes every stopped container, unused network and the build
+   cache on the machine, other projects' included.
+5. **On Windows, `dvc init` inside the container stages `.dvcignore` as executable** (files on the bind mount look
+   755 in Linux), so the README's `git add .` commits a mode change. `git reset` before `git add .` avoids it.
+6. **The notebook outside Colab (Windows):** DVC's Git library (dulwich) reads only `~/.gitconfig`, not Git for
+   Windows' system config where Git Credential Manager is set, so cloning the private repo failed with "No valid
+   credentials provided". `GIT_CONFIG_SYSTEM="C:/Program Files/Git/etc/gitconfig"` fixes it without a token. And
+   dvc 3.63.0 fails with pathspec 1.x (`cannot import name '_DIR_MARK'`); the repo's `uv.lock` pins 0.12.1.
+7. **DVC sends anonymous usage reports by default**; `DVC_NO_ANALYTICS=1` turns them off without changing repo files.
+8. **The Dockerfile isn't pinned:** gcsfuse, google-cloud-cli and uv install at their latest versions, so a later build
+   can differ from this run's, and it uses `apt-key`, which is deprecated (a warning on Debian 12, removed in 13).
+9. **Without `.gitattributes`, a Windows clone gets CRLF line endings** in the shell scripts, and
+   `docker-entrypoint.sh` then fails inside the container.
+10. **gcsfuse runs without implicit folders**, so `images/` must exist as a folder object in the bucket; the README's
+    "Create folders in your GCS bucket" step matters.

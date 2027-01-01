@@ -4,3 +4,6 @@
 /mushroom_dataset_prep
 /mushroom_dataset
 /cheese_dataset
+
+# the local notebook's `dvc get` downloads the pictures here
+/notebook/cheese_dataset/
